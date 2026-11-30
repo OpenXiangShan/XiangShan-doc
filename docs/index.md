@@ -7,41 +7,129 @@ hide:
 
 <img src="figs/LOGO.png" alt="香山 Logo" style="display: block; margin: 0 auto;">
 
-<!--
-## Recent Updates
+这是香山的官方文档网站，包括香山项目的整体介绍、代码仓库概览、集成指南、上手教程、处理器核介绍、开发工具链介绍等内容。请通过顶部和左侧菜单栏切换不同的文档内容。
 
-**Upcoming: 我们将在于韩国首尔举行的 MICRO'25 会议期间举办香山项目的上手教程。Look forward to seeing you at MICRO'25 in Seoul, South Korea. Learn more on [the MICRO'25 Tutorial Page](tutorials/micro25.md).**
+This is the official documentation site for the XiangShan project, which includes an overview of the project, code repository, integration guide, getting started tutorials, processor core introduction, development toolchain introduction, and more. Please use the top and left navigation menus to switch between different documentation content.
 
-我们在 APPT'25 会议期间同地举办了一次香山项目的上手教程。We have hosted tutorials at APPT'25 in Athens, Greece. Learn more on [the APPT'25 Tutorial Page](https://tutorial.xiangshan.cc/appt25/).
+- 香山主仓库 Main repository：<https://github.com/OpenXiangShan/XiangShan>
+- 本文档仓库 Documentation repository：<https://github.com/OpenXiangShan/XiangShan-doc>
 
-我们在第 5 届 RISC-V 中国峰会（RVSC 2025）期间举办了同期活动，在本次同期活动中同时举办了香山项目的上手教程。XiangShan community have held a co-event at RISC-V China Summit 2025 in Shanghai, China, during which we also hosted XiangShan tutorials. Learn more on [the RVSC'25 Tutorial Page](https://tutorial.xiangshan.cc/rvsc25/).
+<section class="tapeout-overview" aria-labelledby="tapeout-gallery" markdown="1">
 
-我们在 ISCA'25 会议期间同地举办香山项目的上手教程。Look forward to seeing you at ISCA'25 in Tokyo, Japan. Learn more on [the ISCA'25 Tutorial Page](tutorials/isca25.md).
+## 流片一览 Tape-out Gallery { #tapeout-gallery }
 
-我们在 ASPLOS'25 会议期间同地举办了一次香山项目的上手教程。We have hosted tutorials at ASPLOS'25 in Rotterdam, The Netherlands. Learn more on [the ASPLOS'25 Tutorial Page](tutorials/asplos25.md).
+从雁栖湖的首颗验证芯片，到南湖的十万量级出货，再到搭载昆明湖的服务器芯片。
 
-我们在 HPCA'25 会议期间同地举办了一次香山项目的上手教程。We have hosted tutorials at HPCA'25 in Las Vegas, USA. Learn more on [the HPCA'25 Tutorial Page](tutorials/hpca25.md).
+From Yanqihu's first prototype to Nanhu's six-figure shipments and Kunminghu-powered server silicon.
 
-我们在 MICRO'24 会议期间同地举办了一次香山项目的上手教程。We have hosted tutorials at MICRO'24 in Austin, USA. Learn more on [the MICRO'24 Tutorial Page](tutorials/micro24.md).
+<ul class="tapeout-grid" role="list" aria-describedby="tapeout-note" markdown="1">
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-images">
+  <img src="figs/tapeout/thumbs/v100-chip.webp" alt="进迭时空 V100 芯片实物 / SpacemiT V100 chip on display" decoding="async">
+  <img src="figs/tapeout/thumbs/v100-server.webp" alt="搭载两颗 V100 的服务器内部 / Inside a server with two V100 CPUs" loading="lazy" decoding="async">
+</div>
+<div class="tapeout-name" markdown="span">
+  [进迭时空 V100 →](tapeout.md#kmh-v2-spacemit-v100) <span class="tapeout-arch" lang="en" title="昆明湖 V2">Kunminghu V2</span>
+  <span class="tapeout-name-en" lang="en">SpacemiT V100</span>
+</div>
+<div><strong class="tapeout-type tapeout-type--production">规模量产 <span lang="en">Production</span></strong> <span class="tapeout-date">2026Q3</span></div>
+<div class="tapeout-specs">AI Server CPU / 2.1GHz</div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-images">
+  <img src="figs/tapeout/thumbs/nh5-layout.webp" alt="南湖 V5 核心版图 / Nanhu V5 core layout" loading="lazy" decoding="async">
+</div>
+<div class="tapeout-name" markdown="span">
+  [南湖 V5 →](tapeout.md#nh-v5-test-chip)
+  <span class="tapeout-name-en" lang="en">Nanhu V5</span>
+</div>
+<div><strong class="tapeout-type">测试芯片 <span lang="en">Test chip</span></strong> <span class="tapeout-date">2025</span></div>
+<div class="tapeout-specs">CPU / 2GHz @ 12nm</div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-images">
+  <img src="figs/tapeout/thumbs/fantasy3-chip.webp" alt="风华 3 号 GPU 芯片 / Fantasy 3 GPU chip" loading="lazy" decoding="async">
+  <img src="figs/tapeout/thumbs/fantasy3-card.webp" alt="风华 3 号显卡 / Fantasy 3 graphics card" loading="lazy" decoding="async">
+</div>
+<div class="tapeout-name" markdown="span">
+  [芯动科技 风华 3 号 →](tapeout.md#nh-v3-innosilicon-fantasy3) <span class="tapeout-arch" lang="en" title="南湖 V3">Nanhu V3</span>
+  <span class="tapeout-name-en" lang="en">Innosilicon Fantasy 3</span>
+</div>
+<div><strong class="tapeout-type tapeout-type--production">规模量产 <span lang="en">Production</span></strong> <span class="tapeout-date">2025Q3</span></div>
+<div class="tapeout-specs">作为 GPU 控制器 As GPU Controller</div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-images">
+  <img src="figs/tapeout/thumbs/nh3-chip.webp" alt="南湖 V3 测试芯片 / Nanhu V3 test chip" loading="lazy" decoding="async">
+  <img src="figs/tapeout/thumbs/nh3-layout.webp" alt="南湖 V3 测试芯片版图 / Nanhu V3 test chip layout" loading="lazy" decoding="async">
+</div>
+<div class="tapeout-name" markdown="span">
+  [南湖 V3 →](tapeout.md#nh-v3-test-chip)
+  <span class="tapeout-name-en" lang="en">Nanhu V3</span>
+</div>
+<div><strong class="tapeout-type">测试芯片 <span lang="en">Test chip</span></strong> <span class="tapeout-date">2024</span></div>
+<div class="tapeout-specs">CPU / 1.5GHz @ 28nm</div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-images">
+  <img src="figs/tapeout/thumbs/nh2-layout.webp" alt="南湖 V2 核心版图 / Nanhu V2 core layout" loading="lazy" decoding="async">
+</div>
+<div class="tapeout-name" markdown="span">
+  [南湖 V2 →](tapeout.md#nh-v2-test-chip)
+  <span class="tapeout-name-en" lang="en">Nanhu V2</span>
+</div>
+<div><strong class="tapeout-type">测试芯片 <span lang="en">Test chip</span></strong> <span class="tapeout-date">2023</span></div>
+<div class="tapeout-specs">CPU / 2GHz @ 14nm</div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-images">
+  <img src="figs/tapeout/yqh-chip.jpg" alt="雁栖湖芯片实物 / Yanqihu chip package" loading="lazy" decoding="async">
+  <img src="figs/tapeout/thumbs/yqh-layout.webp" alt="雁栖湖芯片及核心版图 / Yanqihu chip and core layout" loading="lazy" decoding="async">
+</div>
+<div class="tapeout-name" markdown="span">
+  [雁栖湖 →](tapeout.md#yqh-test-chip)
+  <span class="tapeout-name-en" lang="en">Yanqihu</span>
+</div>
+<div><strong class="tapeout-type">测试芯片 <span lang="en">Test chip</span></strong> <span class="tapeout-date">2021Q3</span></div>
+<div class="tapeout-specs">CPU / 1.3GHz @ 28nm</div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-name" markdown="span">
+  [公司 C 测试芯片 →](tapeout.md#kmh-v1-company-c-test-chip) <span class="tapeout-arch" lang="en" title="昆明湖 V1">Kunminghu V1</span>
+  <span class="tapeout-name-en" lang="en">Company C test chip</span>
+</div>
+<div><strong class="tapeout-type">测试芯片 <span lang="en">Test chip</span></strong></div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-name" markdown="span">
+  [公司 B 测试芯片 →](tapeout.md#nh-v3-company-b-test-chip){ aria-label="公司 B 测试芯片 → 南湖 V3" } <span class="tapeout-arch" lang="en" title="南湖 V3">Nanhu V3</span>
+  <span class="tapeout-name-en" lang="en">Company B test chip</span>
+</div>
+<div><strong class="tapeout-type">测试芯片 <span lang="en">Test chip</span></strong></div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-name" markdown="span">
+  [公司 A 产品 →](tapeout.md#nh-v2-company-a-product) <span class="tapeout-arch" lang="en" title="南湖 V2">Nanhu V2</span>
+  <span class="tapeout-name-en" lang="en">Company A product</span>
+</div>
+<div><strong class="tapeout-type tapeout-type--production">规模量产 <span lang="en">Production</span></strong></div>
+</li>
+<li class="tapeout-card" markdown="1">
+<div class="tapeout-name" markdown="span">
+  [公司 B 测试芯片 →](tapeout.md#nh-v2-company-b-test-chip){ aria-label="公司 B 测试芯片 → 南湖 V2" } <span class="tapeout-arch" lang="en" title="南湖 V2">Nanhu V2</span>
+  <span class="tapeout-name-en" lang="en">Company B test chip</span>
+</div>
+<div><strong class="tapeout-type">测试芯片 <span lang="en">Test chip</span></strong></div>
+</li>
+</ul>
 
-我们在第 4 届 RISC-V 中国峰会（RVSC 2024）期间举办了同期活动，在本次同期活动中同时举办了香山项目的上手教程。XiangShan community have held a co-event at RISC-V China Summit 2024 in Hangzhou, China, during which we also hosted XiangShan tutorials. Learn more on [the RVSC'24 Tutorial Page](tutorials/rvsc24.md).
+更多 Kunminghu V2 流片项目正在推进中，敬请期待。
 
-我们在 ASPLOS'24 会议期间同地举办了一次香山项目的上手教程。We have hosted tutorials at ASPLOS'24 in San Diego, USA. Learn more on [the ASPLOS'24 Tutorial Page](tutorials/asplos24.md).
+More Kunminghu V2 tape-out projects are underway, stay tuned.
 
-我们在 HPCA'24 会议期间同地举办了一次香山项目的上手教程。We have hosted tutorials at HPCA'24 in Edinburgh, Scotland. Learn more on [the HPCA'24 Tutorial Page](tutorials/hpca24.md).
+[查看完整流片记录 / All tape-out details →](tapeout.md)
 
-我们在 MICRO'23 会议期间同地举办了一次香山项目的上手教程，并介绍了第三代（昆明湖）架构的最新进展。We have hosted tutorials at MICRO'23 with latest update on the third generation (Kunminghu) architecture. Learn more on [the MICRO'23 Tutorial Page](tutorials/micro23.md).
-
-我们在 APSLOS'23 会议期间同地举办了一次香山项目的上手教程。We have hosted tutorials at ASPLOS'23. Learn more on [the ASPLOS'23 Tutorial Page](tutorials/asplos23.md).
-
-**For publications by the XiangShan team, check out [the Publications Page](tutorials/publications.md).**
--->
-
-## 导引 Introduction
-
-这是香山的官方文档仓库，包括香山项目的整体介绍、代码仓库概览、集成指南、上手教程、处理器核介绍、开发工具链介绍等内容。请通过左边菜单栏切换访问对应内容。如果您是在移动端打开，由于文档框架的限制，需要您通过左上角返回键回到父级菜单切换页面。
-
-This is the official documentation repository for XiangShan. It includes an overview of the XiangShan project, code repository, integration guide, getting started tutorial, processor core introduction, development toolchain introduction, and other related content. Please use the left-side menu to navigate to the corresponding sections. If you are accessing the website on a mobile device, due to the limitations of the documentation framework, use the back button in the upper left corner to return to the parent menu and switch pages.
+</section>
 
 ## 香山是什么 About XiangShan
 

@@ -13,6 +13,8 @@ theme:
   language: zh
   features:
     - navigation.tabs
+extra_css:
+  - stylesheets/tapeout.css
 markdown_extensions:
   admonition: {}
   pymdownx.details:  {}

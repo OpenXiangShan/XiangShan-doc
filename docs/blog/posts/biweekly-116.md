@@ -18,8 +18,8 @@ categories:
 ### 前端
 
 - Bug 修复
-  - 修正虚拟化取指的客户页故障地址，在昆明湖 V3 中按首个取指块的起始地址查询 ITLB，直接使用返回的客户物理地址，在 V2 中保留触发故障的 VS 级非叶页表项地址（[#6870](https://github.com/OpenXiangShan/XiangShan/pull/6870)、[#6911](https://github.com/OpenXiangShan/XiangShan/pull/6911)）
-  - 按最短指令长度（2 字节）发起 ICache 的 ITLB 和 PMP 检查，修复昆明湖 V2 和 V3 在合法地址范围末端取指时误报页故障的问题（[#6945](https://github.com/OpenXiangShan/XiangShan/pull/6945)、[#6947](https://github.com/OpenXiangShan/XiangShan/pull/6947)）
+  - 取指时若隐式读取 VS 级非叶页表项触发客户页异常，昆明湖 V2 和 V3 均保留并上报该页表项的客户物理地址（[#6870](https://github.com/OpenXiangShan/XiangShan/pull/6870)、[#6911](https://github.com/OpenXiangShan/XiangShan/pull/6911)、[#6915](https://github.com/OpenXiangShan/XiangShan/pull/6915)）
+  - 按最短指令长度（2 字节）发起 ICache 的 ITLB 和 PMP 检查，修复昆明湖 V2 和 V3 在合法地址范围末端取指时误报页异常的问题（[#6945](https://github.com/OpenXiangShan/XiangShan/pull/6945)、[#6947](https://github.com/OpenXiangShan/XiangShan/pull/6947)）
   - 仅对有效取指请求检查 ICache 标签和数据的 ECC，避免第二个请求槽空闲时向总线错误单元误报错误（[#6871](https://github.com/OpenXiangShan/XiangShan/pull/6871)）
   - 按取指地址模式补齐 ITTAGE 预测目标的高位，修复高、低规范地址区间之间的间接跳转预测，并在 VS Bare 模式下正确扩展无符号客户物理地址（[#6986](https://github.com/OpenXiangShan/XiangShan/pull/6986)）
 
@@ -113,7 +113,7 @@ categories:
 ### XS-GEM5
 
 - 新特性探索
-  - 在双线程 SpMT 模型中按线程划分访存队列、StoreBuffer 容量及 SQ 到 StoreBuffer 的每拍带宽，减少线程间的资源争用（[XS-GEM5 #1277](https://github.com/OpenXiangShan/GEM5/pull/1277)）
+  - 在双线程 SpMT 模型中按线程划分访存队列、StoreBuffer 容量及 SQ 到 StoreBuffer 的每拍带宽，减少线程间的资源争用（[XS-GEM5 #1277](https://github.com/OpenXiangShan/GEM5/pull/1277)）[感谢来自中兴同事的贡献]
   - 在 Ideal KMH-V3 配置中支持 SMS 动态选择预取层级，根据各偏移的置信度和触发访问发往 L2 或 L3，置信度不足时跳过预取（[XS-GEM5 #1318](https://github.com/OpenXiangShan/GEM5/pull/1318)）
   - 为物理和虚拟 BOP 预取器增加师生学习机制，由学生预测器跨轮次保留有效偏移，覆盖率达标后使用这些偏移发起预取（[XS-GEM5 #1319](https://github.com/OpenXiangShan/GEM5/pull/1319)）
   - 使用取指块起始 PC 校验 PairTAGE 标签，限制第二个跳转块提前入队的距离，并在配对信息变化时清除旧置信度（[XS-GEM5 #1342](https://github.com/OpenXiangShan/GEM5/pull/1342)）

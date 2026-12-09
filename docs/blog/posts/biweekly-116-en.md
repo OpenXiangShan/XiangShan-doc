@@ -18,7 +18,7 @@ Recent XiangShan development fixes fault addresses for virtualized instruction f
 ### Frontend
 
 - Bug fixes
-  - Correct the guest physical address reported on instruction guest-page faults. On Kunminghu V3, query the ITLB with the start of the first fetch block and use the address it returns. On V2, preserve the address of the faulting VS-stage non-leaf PTE ([#6870](https://github.com/OpenXiangShan/XiangShan/pull/6870), [#6911](https://github.com/OpenXiangShan/XiangShan/pull/6911))
+  - When an implicit read of a VS-stage non-leaf PTE causes an instruction guest-page fault, both Kunminghu V2 and V3 preserve and report the guest physical address of that PTE ([#6870](https://github.com/OpenXiangShan/XiangShan/pull/6870), [#6911](https://github.com/OpenXiangShan/XiangShan/pull/6911), [#6915](https://github.com/OpenXiangShan/XiangShan/pull/6915))
   - Use the minimum instruction length of 2 bytes for ICache ITLB and PMP checks to prevent false page faults on fetches at the end of the canonical address range on Kunminghu V2 and V3 ([#6945](https://github.com/OpenXiangShan/XiangShan/pull/6945), [#6947](https://github.com/OpenXiangShan/XiangShan/pull/6947))
   - Check ICache tag and data ECC only for valid fetch requests so an idle second slot cannot raise a spurious bus error ([#6871](https://github.com/OpenXiangShan/XiangShan/pull/6871))
   - Reconstruct the high bit of ITTAGE targets according to the fetch address mode, fixing indirect-jump predictions between the upper and lower canonical address ranges and extending unsigned guest physical addresses correctly in VS Bare mode ([#6986](https://github.com/OpenXiangShan/XiangShan/pull/6986))
@@ -113,7 +113,7 @@ Recent XiangShan development fixes fault addresses for virtualized instruction f
 ### XS-GEM5
 
 - New feature exploration
-  - Partition memory-queue and StoreBuffer capacity and per-cycle SQ-to-StoreBuffer bandwidth between the two threads in the SpMT model to limit contention ([XS-GEM5 #1277](https://github.com/OpenXiangShan/GEM5/pull/1277))
+  - Partition memory-queue and StoreBuffer capacity and per-cycle SQ-to-StoreBuffer bandwidth between the two threads in the SpMT model to limit contention ([XS-GEM5 #1277](https://github.com/OpenXiangShan/GEM5/pull/1277)) [Thanks to our colleagues from ZTE for their contribution]
   - Let SMS select the prefetch level dynamically in the Ideal KMH-V3 configuration, using per-offset confidence and the triggering access to choose L2 or L3 and suppressing low-confidence prefetches ([XS-GEM5 #1318](https://github.com/OpenXiangShan/GEM5/pull/1318))
   - Add teacher–student learning to the physical and virtual BOP prefetchers so the student retains useful offsets across learning phases and uses them for prefetches once its coverage reaches the threshold ([XS-GEM5 #1319](https://github.com/OpenXiangShan/GEM5/pull/1319))
   - Use the fetch block’s start PC for PairTAGE tag comparisons, limit how far ahead a second taken block can be queued, and reset confidence when the pairing changes ([XS-GEM5 #1342](https://github.com/OpenXiangShan/GEM5/pull/1342))

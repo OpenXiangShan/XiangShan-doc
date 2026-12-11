@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+  <title id="title">系统验证平台：从软件版本到测试证据</title>
+  <desc id="desc">软件版本、构建编号、制品校验、测试执行和日志证据形成可追溯链路，并覆盖软件仿真、FPGA 与 EMU 平台。</desc>
+  <rect width="1600" height="820" fill="#f7f9f8"/>
+  <g font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif">
+    <text x="92" y="88" fill="#147d73" font-size="22" font-weight="700" letter-spacing="2">系统验证</text>
+    <text x="92" y="154" fill="#17324d" font-size="47" font-weight="700">每一次运行都能找到依据</text>
+    <text x="92" y="197" fill="#586473" font-size="22">软件版本、硬件提交、构建与日志共同组成可复现的验证证据</text>
+
+    <g>
+      <rect x="105" y="285" width="230" height="120" rx="8" fill="#17324d"/>
+      <circle cx="138" cy="318" r="15" fill="#ffffff" fill-opacity=".2"/>
+      <text x="138" y="324" text-anchor="middle" fill="#ffffff" font-family="'DejaVu Sans',sans-serif" font-size="16" font-weight="700">1</text>
+      <text x="220" y="355" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">Git / tag</text>
+      <text x="220" y="386" text-anchor="middle" fill="#dbe9ee" font-size="17">固定软件版本</text>
+
+      <path d="M347 345h45" stroke="#8c9ba5" stroke-width="5" stroke-linecap="round"/>
+      <path d="m380 332 15 13-15 13" fill="none" stroke="#8c9ba5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="405" y="285" width="230" height="120" rx="8" fill="#3f6da8"/>
+      <circle cx="438" cy="318" r="15" fill="#ffffff" fill-opacity=".2"/>
+      <text x="438" y="324" text-anchor="middle" fill="#ffffff" font-family="'DejaVu Sans',sans-serif" font-size="16" font-weight="700">2</text>
+      <text x="520" y="355" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">构建编号</text>
+      <text x="520" y="386" text-anchor="middle" fill="#e3ebf4" font-size="17">关联硬件提交</text>
+
+      <path d="M647 345h45" stroke="#8c9ba5" stroke-width="5" stroke-linecap="round"/>
+      <path d="m680 332 15 13-15 13" fill="none" stroke="#8c9ba5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="705" y="285" width="230" height="120" rx="8" fill="#147d73"/>
+      <circle cx="738" cy="318" r="15" fill="#ffffff" fill-opacity=".2"/>
+      <text x="738" y="324" text-anchor="middle" fill="#ffffff" font-family="'DejaVu Sans',sans-serif" font-size="16" font-weight="700">3</text>
+      <text x="820" y="355" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">manifest / SHA256</text>
+      <text x="820" y="386" text-anchor="middle" fill="#dff2ef" font-size="17">固定构建制品</text>
+
+      <path d="M947 345h45" stroke="#8c9ba5" stroke-width="5" stroke-linecap="round"/>
+      <path d="m980 332 15 13-15 13" fill="none" stroke="#8c9ba5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="1005" y="285" width="230" height="120" rx="8" fill="#b45d2c"/>
+      <circle cx="1038" cy="318" r="15" fill="#ffffff" fill-opacity=".2"/>
+      <text x="1038" y="324" text-anchor="middle" fill="#ffffff" font-family="'DejaVu Sans',sans-serif" font-size="16" font-weight="700">4</text>
+      <text x="1120" y="355" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">Jenkins build</text>
+      <text x="1120" y="386" text-anchor="middle" fill="#f5e7dc" font-size="17">调度自动测试</text>
+
+      <path d="M1247 345h45" stroke="#8c9ba5" stroke-width="5" stroke-linecap="round"/>
+      <path d="m1280 332 15 13-15 13" fill="none" stroke="#8c9ba5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <rect x="1305" y="285" width="190" height="120" rx="8" fill="#5a8b62"/>
+      <circle cx="1338" cy="318" r="15" fill="#ffffff" fill-opacity=".2"/>
+      <text x="1338" y="324" text-anchor="middle" fill="#ffffff" font-family="'DejaVu Sans',sans-serif" font-size="16" font-weight="700">5</text>
+      <text x="1400" y="355" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">日志 / Allure</text>
+      <text x="1400" y="386" text-anchor="middle" fill="#e9f3eb" font-size="17">留存原始证据</text>
+    </g>
+
+    <rect x="105" y="472" width="1390" height="205" rx="8" fill="#ffffff" stroke="#dce4e8"/>
+    <text x="140" y="516" fill="#17324d" font-size="23" font-weight="700">同一测试计划，可以在不同平台上运行</text>
+    <rect x="140" y="551" width="245" height="77" rx="8" fill="#eef4fb"/>
+    <text x="262.5" y="583" text-anchor="middle" fill="#3f6da8" font-size="20" font-weight="700">软件仿真</text>
+    <text x="262.5" y="610" text-anchor="middle" fill="#66717b" font-size="16">快速覆盖程序与边界场景</text>
+    <rect x="410" y="551" width="245" height="77" rx="8" fill="#edf6f1"/>
+    <text x="532.5" y="583" text-anchor="middle" fill="#4b7b58" font-size="20" font-weight="700">FPGA</text>
+    <text x="532.5" y="610" text-anchor="middle" fill="#66717b" font-size="16">运行更长时间的系统测试</text>
+    <rect x="680" y="551" width="245" height="77" rx="8" fill="#fff7ef"/>
+    <text x="802.5" y="583" text-anchor="middle" fill="#b45d2c" font-size="20" font-weight="700">EMU</text>
+    <text x="802.5" y="610" text-anchor="middle" fill="#66717b" font-size="16">定位复杂时序与系统问题</text>
+    <line x1="961" y1="536" x2="961" y2="629" stroke="#d9e1e5"/>
+    <text x="997" y="557" fill="#17324d" font-size="18" font-weight="700">可追溯字段</text>
+    <text x="997" y="588" fill="#586473" font-size="17">software tag　·　hardware commit　·　build number</text>
+    <text x="997" y="617" fill="#586473" font-size="17">backend / site / device　·　result + log artifact</text>
+
+    <line x1="92" y1="728" x2="1508" y2="728" stroke="#d8e0e3"/>
+    <text x="92" y="766" fill="#6d7883" font-size="17">可追溯 · 可比较 · 可持续滚动</text>
+    <text x="1508" y="766" text-anchor="end" fill="#6d7883" font-size="17">香山团队</text>
+  </g>
+</svg>

@@ -1,0 +1,3 @@
+mkdocs-material~=9.6.0
+markdown-captions~=2.1.0
+jieba~=0.42.0

@@ -1,0 +1,28 @@
+site_name: 昆明湖 V2 CPU 子系统集成与实现指南
+docs_dir: docs/zh
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - content.code.copy
+plugins:
+  - search:
+      lang: zh
+markdown_extensions:
+  - attr_list
+  - tables
+  - pymdownx.superfences
+  - markdown_captions
+extra_css:
+  - stylesheets/tables.css
+nav:
+  - 介绍: index.md
+  - CPU 子系统: subsystem.md
+  - 配置与代码生成: configuration.md
+  - 集成指南: integration.md
+  - 后端实现: implementation.md
+  - SDC 约束: sdc.md
+  - 附录 A  XSTop 顶层信号清单: signals.md

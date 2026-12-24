@@ -1,0 +1,12 @@
+.md-typeset table:not([class]) td {
+  min-width: 7em;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.md-typeset table:not([class]) td code {
+  white-space: normal;
+}
+.md-typeset figure img {
+  max-width: 100%;
+  height: auto;
+}

@@ -19,7 +19,7 @@ categories:
 
 性能探索是香山敏捷开发基础设施的重要一环。香山团队已围绕 NEMU 指令模拟器、XS-GEM5 架构模拟器、切片采样与 GSIM 仿真器等工具，建设了覆盖不同抽象层次的性能评估平台。在这些工具之上，要获得更贴近真实芯片的微架构时序行为，最终仍需回到寄存器传输级（RTL）设计本身。但传统上，要在 RTL 上评估一项新的微架构特性，往往必须先补齐与之相关的全部功能实现并通过验证，才能开始性能评估。
 
-香山团队开展的 TraceRTL[^1] 工作为这一问题提供了一条新路径。TraceRTL 通过将 CPU 设计中的功能组件与性能组件解耦，在适当放宽非关键功能正确性要求的同时，保持性能评估的准确性。具体而言，TraceRTL 的输入是预先采集的**指令踪迹流（trace stream）**。指令踪迹流是一系列记录，每条记录对应正确路径上的一条指令，由 NEMU 或 QEMU 在运行程序时捕获。每条记录保存可能影响性能的信息，包括 PC、指令编码、控制流结果与目标地址、异常与中断，以及访存地址。由于回放时直接输入踪迹，无需可执行镜像，TraceRTL 摆脱了对原始源码和运行时外设环境的依赖。配合论文提出的 TraceBridge 踪迹转换技术，还能进一步支持不同指令集架构（ISA）的负载。
+香山团队开展的 TraceRTL<a id="fnref:1" href="#fn:1"><sup>[1]</sup></a> 工作为这一问题提供了一条新路径。TraceRTL 通过将 CPU 设计中的功能组件与性能组件解耦，在适当放宽非关键功能正确性要求的同时，保持性能评估的准确性。具体而言，TraceRTL 的输入是预先采集的**指令踪迹流（trace stream）**。指令踪迹流是一系列记录，每条记录对应正确路径上的一条指令，由 NEMU 或 QEMU 在运行程序时捕获。每条记录保存可能影响性能的信息，包括 PC、指令编码、控制流结果与目标地址、异常与中断，以及访存地址。由于回放时直接输入踪迹，无需可执行镜像，TraceRTL 摆脱了对原始源码和运行时外设环境的依赖。配合论文提出的 TraceBridge 踪迹转换技术，还能进一步支持不同指令集架构（ISA）的负载。
 
 在回放过程中，TraceRTL 将踪迹中的关键信息动态注入到产生性能关键事件的模块中，而重命名、发射、分支预测、缓存、TLB、预取器等模块仍作为真实 RTL 运行，DRAM 访问仍由内存模型模拟。核心改动可以分为**执行流**、**控制流**、**异常与中断**、**内存访问**和**数据延迟模拟**五个方面。
 
@@ -231,4 +231,6 @@ SPEC CPU2006 分数
 
 编辑：李衍君、曾锦鸿、杨泽辰、张韩乐、游昆霖、李昕、燕翼鸣
 
-[^1]: Zifei Zhang, Yinan Xu, Sa Wang, Dan Tang, Yungang Bao. [*TraceRTL: Agile Performance Evaluation for Microarchitecture Exploration*](https://ieeexplore.ieee.org/document/11408626). HPCA 2026.
+---
+
+<a id="fn:1" href="#fnref:1">[1]</a> Zifei Zhang, Yinan Xu, Sa Wang, Dan Tang, Yungang Bao. [*TraceRTL: Agile Performance Evaluation for Microarchitecture Exploration*](https://ieeexplore.ieee.org/document/11408626). HPCA 2026.

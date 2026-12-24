@@ -9,9 +9,42 @@ categories:
 
 Welcome to the XiangShan biweekly column! Through this column, we regularly share XiangShan development progress. This is the 118th issue.
 
-The frontend extends the branch predictor interface to the fetch target queue in preparation for multiple predicted blocks, while the backend carries interrupt metadata consistently through retirement. Memory and cache changes add L1 DCache ECC recovery and RERI error reporting. XSAI adds block-scaled multiply-accumulate to the default matrix configuration. Infrastructure introduces TraceRTL simulation, and XS-GEM5 adds a 10-wide Kunminghu V5 exploration configuration and extends its full-system matrix model.
+This issue features TraceRTL, which was recently merged into the XiangShan mainline. TraceRTL uses recorded instruction traces to decouple the functional and performance components of a CPU design. Developers can then evaluate the performance impact of a new microarchitectural feature in XiangShan RTL before they finish implementing and verifying all the related functionality.
+
+The frontend extends the branch predictor interface to the fetch target queue in preparation for multiple predicted blocks, while the backend carries interrupt metadata consistently through retirement. Memory and cache changes add L1 DCache ECC recovery and RERI error reporting. XSAI adds block-scaled multiply-accumulate to the default matrix configuration. XS-GEM5 adds a 10-wide Kunminghu V5 exploration configuration and extends its full-system matrix model.
 
 <!-- more -->
+
+## TraceRTL Merged into the XiangShan Mainline
+
+Performance exploration is an important part of XiangShan's infrastructure for agile development. The XiangShan team has built a platform for evaluating performance at different levels of abstraction using the NEMU instruction set simulator, the XS-GEM5 architectural simulator, workload sampling and the GSIM simulator. To capture microarchitectural timing behavior that more closely reflects real silicon, we ultimately need to return to the register-transfer level (RTL) design itself. Traditionally, developers have had to implement and verify all the related functionality before they could evaluate the performance of a new microarchitectural feature in RTL.
+
+The XiangShan team's work on TraceRTL[^1] offers a new approach to this problem. By decoupling the functional and performance components of a CPU design, TraceRTL preserves the accuracy of performance evaluation while relaxing correctness requirements for noncritical functions. Specifically, TraceRTL takes a prerecorded **instruction trace stream** as input. The stream consists of a sequence of records, one for each instruction on the correct path, captured by NEMU or QEMU as it runs the program. Each record stores information that may affect performance, including the PC, instruction encoding, control-flow outcome and target address, exceptions and interrupts, and memory addresses. Replay takes the trace as input and requires no executable image, freeing TraceRTL from dependence on the original source code and runtime peripherals. TraceBridge, the trace conversion technique proposed in the paper, further enables support for workloads from different instruction set architectures (ISAs).
+
+During replay, TraceRTL dynamically injects key information from the trace into the modules that generate performance-critical events. Register renaming, instruction issue, branch prediction, caches, TLBs and prefetchers continue to run in the actual RTL, and the memory model continues to simulate DRAM accesses. The five main areas of change are **execution flow**, **control flow**, **exceptions and interrupts**, **memory accesses** and **data-dependent latency modeling**.
+
+Take execution flow, the most significant of these changes, as an example. TraceRTL takes over part of the instruction datapath in the frontend's instruction fetch unit (IFU). It injects the PCs and instruction encodings supplied by the Trace module into the fetch pipeline and forwards them to the backend, providing the backend pipeline and memory subsystem with the actual instruction stream.
+
+![TraceRTL execution flow showing TraceReader supplying the instruction trace to the instruction fetch unit](./figs/biweekly-118/tracertl.png)
+
+The changes in the other four areas keep branch and jump behavior, exception handling, memory address translation and data-dependent latencies consistent with the trace.
+
+The TraceRTL changes have been merged into the XiangShan mainline. For usage and trace generation instructions, see the [TraceRTL user guide](https://github.com/OpenXiangShan/XiangShan/blob/kunminghu-v3/docs/tracertl/README.md) and [NEMU's `--tracefile` option](https://github.com/OpenXiangShan/NEMU/blob/dev-tracertl-v3/src/monitor/monitor.c#L329). You can also use the following commands to build and run XiangShan in trace-driven mode.
+
+```bash
+# Build
+export NOOP_HOME=/abs/path/to/XiangShan
+make emu-tracertl -j$(nproc) \
+  SIM=gsim WITH_DRAMSIM3=1 DRAMSIM3_HOME=/abs/path/to/DRAMsim3
+
+# Run
+./build/emu --no-diff --tracertl-file /abs/path/to/trace.zstd
+```
+
+We plan to explore two extensions to TraceRTL.
+
+- **Broader workload coverage**. We plan to generate traces and sampled slices for benchmarks from more application domains to cover a wider range of performance evaluation scenarios.
+- **Independent trace-driven replay at the module level**. We are exploring how to replay traces on individual performance-sensitive modules, such as the branch prediction unit (BPU) and instruction cache (ICache), to evaluate local design changes more efficiently. This work is underway.
 
 ## Recent Developments
 
@@ -197,3 +230,5 @@ The scores in this section are estimates from SimPoint-sampled program segments 
 - XiangShan Design Doc: <https://docs.xiangshan.cc/projects/design/>
 
 Editors: Yanjun Li, Jinhong Zeng, Zechen Yang, Hanle Zhang, Kunlin You, Xin Li, Yiming Yan
+
+[^1]: Zifei Zhang, Yinan Xu, Sa Wang, Dan Tang, Yungang Bao. [*TraceRTL: Agile Performance Evaluation for Microarchitecture Exploration*](https://ieeexplore.ieee.org/document/11408626). HPCA 2026.

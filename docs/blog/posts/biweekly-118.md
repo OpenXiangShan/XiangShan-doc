@@ -9,9 +9,42 @@ categories:
 
 欢迎来到香山双周报专栏，我们将通过这一专栏定期介绍香山的开发进展。本次是第 118 期双周报。
 
-本期前端扩展分支预测到取指队列的接口，为多块预测做准备。后端统一中断元数据的传递，访存与缓存加入 L1 DCache 的 ECC 恢复和 RERI 错误上报。XSAI 为默认矩阵配置加入块缩放乘加。基础设施新增 TraceRTL 轨迹驱动仿真，XS-GEM5 增加 10 宽昆明湖 V5 探索配置，并继续完善矩阵全系统模型。
+本期双周报将专题介绍近期合入香山主线的 TraceRTL。它通过回放预先采集的指令踪迹，将 CPU 设计中的功能组件与性能组件解耦。即使相关功能尚未全部实现并通过验证，开发者也能在香山 RTL 上评估新微架构特性对性能的影响。
+
+关于香山近期开发进展，前端扩展分支预测到取指队列的接口，为多块预测做准备。后端统一中断元数据的传递，访存与缓存加入 L1 DCache 的 ECC 恢复和 RERI 错误上报。XSAI 为默认矩阵配置加入块缩放乘加。XS-GEM5 增加 10 宽昆明湖 V5 探索配置，并继续完善矩阵全系统模型。
 
 <!-- more -->
+
+## TraceRTL 合入香山主线
+
+性能探索是香山敏捷开发基础设施的重要一环。香山团队已围绕 NEMU 指令模拟器、XS-GEM5 架构模拟器、切片采样与 GSIM 仿真器等工具，建设了覆盖不同抽象层次的性能评估平台。在这些工具之上，要获得更贴近真实芯片的微架构时序行为，最终仍需回到寄存器传输级（RTL）设计本身。但传统上，要在 RTL 上评估一项新的微架构特性，往往必须先补齐与之相关的全部功能实现并通过验证，才能开始性能评估。
+
+香山团队开展的 TraceRTL[^1] 工作为这一问题提供了一条新路径。TraceRTL 通过将 CPU 设计中的功能组件与性能组件解耦，在适当放宽非关键功能正确性要求的同时，保持性能评估的准确性。具体而言，TraceRTL 的输入是预先采集的**指令踪迹流（trace stream）**。指令踪迹流是一系列记录，每条记录对应正确路径上的一条指令，由 NEMU 或 QEMU 在运行程序时捕获。每条记录保存可能影响性能的信息，包括 PC、指令编码、控制流结果与目标地址、异常与中断，以及访存地址。由于回放时直接输入踪迹，无需可执行镜像，TraceRTL 摆脱了对原始源码和运行时外设环境的依赖。配合论文提出的 TraceBridge 踪迹转换技术，还能进一步支持不同指令集架构（ISA）的负载。
+
+在回放过程中，TraceRTL 将踪迹中的关键信息动态注入到产生性能关键事件的模块中，而重命名、发射、分支预测、缓存、TLB、预取器等模块仍作为真实 RTL 运行，DRAM 访问仍由内存模型模拟。核心改动可以分为**执行流**、**控制流**、**异常与中断**、**内存访问**和**数据延迟模拟**五个方面。
+
+以其中最关键的执行流改动为例，TraceRTL 接管了前端取指单元（IFU）中的部分指令数据通路，将 Trace 模块提供的 PC 和指令编码注入取指流程并送入后端，从而为后端流水线与访存模块提供真实的指令流输入。
+
+![TraceRTL 执行流示意图，TraceReader 向取指单元提供指令踪迹](./figs/biweekly-118/tracertl.png)
+
+其余四个方面的改动，则分别负责让分支跳转、异常陷入、访存地址转换以及数据相关延迟等行为与踪迹保持一致。
+
+目前，TraceRTL 相关改动已合入香山主线。具体的使用说明和踪迹生成方法可分别参考 [TraceRTL 使用文档](https://github.com/OpenXiangShan/XiangShan/blob/kunminghu-v3/docs/tracertl/README.md) 和 [NEMU 的 `--tracefile` 选项](https://github.com/OpenXiangShan/NEMU/blob/dev-tracertl-v3/src/monitor/monitor.c#L329)，也可以通过下面的命令直接构建和使用踪迹驱动的香山。
+
+```bash
+# 构建
+export NOOP_HOME=/abs/path/to/XiangShan
+make emu-tracertl -j$(nproc) \
+  SIM=gsim WITH_DRAMSIM3=1 DRAMSIM3_HOME=/abs/path/to/DRAMsim3
+
+# 使用
+./build/emu --no-diff --tracertl-file /abs/path/to/trace.zstd
+```
+
+后续将尝试在两个方面对 TraceRTL 进行扩展。
+
+- **拓展更多负载类型**，面向更多领域的工作负载（benchmark）生成踪迹和采样切片，丰富性能评估的场景覆盖。
+- **模块级独立踪迹驱动**，针对分支预测器（BPU）、指令缓存（ICache）等性能敏感模块，探索模块级的单独踪迹驱动回放，进一步提升局部性能探索的效率。相关工作目前正在开发中。
 
 ## 近期进展
 
@@ -197,3 +230,5 @@ SPEC CPU2006 分数
 - 香山设计文档：<https://docs.xiangshan.cc/projects/design/>
 
 编辑：李衍君、曾锦鸿、杨泽辰、张韩乐、游昆霖、李昕、燕翼鸣
+
+[^1]: Zifei Zhang, Yinan Xu, Sa Wang, Dan Tang, Yungang Bao. [*TraceRTL: Agile Performance Evaluation for Microarchitecture Exploration*](https://ieeexplore.ieee.org/document/11408626). HPCA 2026.
